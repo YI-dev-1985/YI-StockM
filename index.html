@@ -390,13 +390,16 @@ button { touch-action: manipulation; -webkit-user-select: none; user-select: non
       isa: { name: 'ISA', color: '#10b981' }
     };
 
+    const STORAGE_KEY = 'stockDepositData_v4';
+    const BACKUP_KEY = 'stockDepositData_v4_backup';
+    const TOTAL_CURRENT_VALUE_KEY = 'totalCurrentValue_v4';
+
     let currentAccount = 'cma';
     let currentType = 'deposit';
     let data = loadData();
     let editingId = null;
     let editingAccount = null;
 
-    const TOTAL_CURRENT_VALUE_KEY = 'totalCurrentValue_v4';
     let totalCurrentValue = loadTotalCurrentValue();
 
     document.getElementById('txDate').valueAsDate = new Date();
@@ -642,9 +645,6 @@ button { touch-action: manipulation; -webkit-user-select: none; user-select: non
         select.appendChild(opt);
       });
     }
-
-    const STORAGE_KEY = 'stockDepositData_v4';
-    const BACKUP_KEY = 'stockDepositData_v4_backup';
 
     function emptyData() {
       return { cma: [], irp: [], pension: [], isa: [] };
